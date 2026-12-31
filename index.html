@@ -5,7 +5,6 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Auxiliaris Consulting | AI Advisory for Healthcare</title>
 <meta name="description" content="Auxiliaris Consulting helps healthcare companies adopt AI safely and effectively across strategy, governance, product, engineering and operations. Led by Peter Feinberg, Stanford-trained clinical informaticist with 30+ years in technology.">
-<meta name="claude:search" content="A one-page website draft for a solo consulting practice that advises healthcare companies on using AI across strategy, governance, product, engineering and operations. It has navigation, a deep teal hero with an illustrated clinical data and AI diagram, services, engagement options, a four-step approach, an about section and contact details.">
 <link rel="icon" href="favicon.png" type="image/png" sizes="192x192">
 <link rel="icon" href="favicon.ico" sizes="any">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -285,8 +284,7 @@ footer .wrap{display:flex;gap:16px 32px;flex-wrap:wrap;justify-content:space-bet
 
 <footer>
   <div class="wrap">
-    <span>© 2026 Auxiliaris Consulting</span>
-    <span>Privacy policy · Terms</span>
+    <span>© <span id="yr">2026</span> Auxiliaris Consulting</span>
   </div>
 </footer>
 
@@ -335,6 +333,7 @@ footer .wrap{display:flex;gap:16px 32px;flex-wrap:wrap;justify-content:space-bet
   ];
   document.getElementById('tl').innerHTML = tl.map(([a,b])=>`<li><b>${a}</b><span>${b}</span></li>`).join('');
 
+  document.getElementById('yr').textContent = new Date().getFullYear();
   const cb = document.getElementById('copyEmail');
   cb.addEventListener('click', async ()=>{
     try{ await navigator.clipboard.writeText('peter@auxiliaris.consulting'); cb.textContent='Copied'; }
